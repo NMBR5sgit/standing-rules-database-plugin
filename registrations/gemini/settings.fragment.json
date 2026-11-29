@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "standing-rules-session-health",
+            "type": "command",
+            "command": "python \"<PLUGIN_ROOT>/hooks/standing_rules_hook.py\" gemini session_start",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "standing-rules-auto-consult",
+            "type": "command",
+            "command": "python \"<PLUGIN_ROOT>/hooks/standing_rules_hook.py\" gemini prompt",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

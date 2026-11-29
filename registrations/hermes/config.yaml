@@ -1,0 +1,6 @@
+# Merge into ~/.hermes/config.yaml. Replace <PLUGIN_ROOT> with the installed
+# plugin folder, using forward slashes on Windows if needed.
+hooks:
+  pre_llm_call:
+    - command: 'python "<PLUGIN_ROOT>/hooks/standing_rules_hook.py" hermes prompt'
+      timeout: 10

@@ -1,0 +1,27 @@
+{
+  "description": "Load matching standing rules and report hook health.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/standing_rules_hook.py\" claude session_start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/standing_rules_hook.py\" claude prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

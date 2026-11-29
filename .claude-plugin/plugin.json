@@ -1,0 +1,5 @@
+{
+  "name": "standing-rules-database",
+  "version": "1.0.0",
+  "description": "Store standing rules locally and load only the rules relevant to each task."
+}

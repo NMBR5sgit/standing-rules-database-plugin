@@ -1,0 +1,26 @@
+{
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"./hooks/standing_rules_hook.py\" devin prompt",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"./hooks/standing_rules_hook.py\" devin session_start",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

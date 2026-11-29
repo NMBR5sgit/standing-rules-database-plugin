@@ -1,0 +1,12 @@
+{
+  "name": "standing-rules-database",
+  "version": "1.0.0",
+  "description": "Loads matched standing rules before every model request. Local clients only; Python 3 and a local rules database are required.",
+  "author": {
+    "name": "Lee Weaver"
+  },
+  "repository": "https://github.com/NMBR5sgit/standing-rules-database-skill",
+  "license": "MIT",
+  "keywords": ["standing-rules", "agent-plugin", "sqlite", "compliance"],
+  "platforms": ["local"]
+}

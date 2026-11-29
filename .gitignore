@@ -1,0 +1,8 @@
+**/rules.db
+**/rules.db-shm
+**/rules.db-wal
+**/references/
+**/__pycache__/
+**/*.py[cod]
+**/standing_rules_hook.log*
+**/standing_rules_watchdog.state

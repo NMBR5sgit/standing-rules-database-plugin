@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "python \"./hooks/standing_rules_hook.py\" cursor prompt",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ]
+  }
+}

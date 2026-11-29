@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "standing-rules-session-health",
+      "description": "Warn when standing-rule loading or its watchdog is unhealthy.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "python \"<PLUGIN_ROOT>/hooks/standing_rules_hook.py\" kiro session_start"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "standing-rules-auto-consult",
+      "description": "Load matching standing rules before each prompt.",
+      "trigger": "PromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python \"<PLUGIN_ROOT>/hooks/standing_rules_hook.py\" kiro prompt"
+      },
+      "timeout": 10
+    }
+  ]
+}

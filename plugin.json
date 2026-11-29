@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "standing-rules-database",
+  "version": "1.0.0",
+  "description": "INCOMPATIBLE WITH CURSOR — DO NOT INSTALL THERE. Cursor cannot inject this plugin's matched standing rules on every prompt. The plugin blocks Cursor prompts and shows an incompatibility notice if installed anyway. For supported clients, store standing rules locally and load only rules relevant to each task.",
+  "author": {
+    "name": "Lee Weaver"
+  },
+  "repository": "https://github.com/NMBR5sgit/standing-rules-database-plugin",
+  "license": "MIT",
+  "keywords": ["standing-rules", "agent-skills", "sqlite", "compliance"],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./codex-hooks/hooks.json"
+    }
+  }
+}

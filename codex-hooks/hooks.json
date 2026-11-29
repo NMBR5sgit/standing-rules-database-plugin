@@ -1,0 +1,29 @@
+{
+  "description": "Load matching standing rules and report hook health in Codex.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${PLUGIN_ROOT}/hooks/standing_rules_hook.py\" codex session_start",
+            "timeout": 10,
+            "statusMessage": "Checking standing-rules hook health"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${PLUGIN_ROOT}/hooks/standing_rules_hook.py\" codex prompt",
+            "timeout": 10,
+            "statusMessage": "Loading matching standing rules"
+          }
+        ]
+      }
+    ]
+  }
+}

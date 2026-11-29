@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": "python \"${PLUGIN_ROOT}/hooks/standing_rules_hook.py\" copilot session_start",
+        "timeoutSec": 10
+      }
+    ],
+    "userPromptTransformed": [
+      {
+        "type": "command",
+        "command": "python \"${PLUGIN_ROOT}/hooks/standing_rules_hook.py\" copilot prompt",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

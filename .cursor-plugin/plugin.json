@@ -1,0 +1,6 @@
+{
+  "name": "standing-rules-database",
+  "version": "1.0.0",
+  "description": "NOT COMPATIBLE WITH CURSOR — DO NOT INSTALL. Cursor cannot inject matched standing rules on every prompt. If installed, this plugin blocks each prompt and explains why.",
+  "hooks": "cursor-hooks/hooks.json"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "standing-rules-database-agent-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "cline": {
+    "plugins": [
+      {
+        "paths": ["./registrations/cline/plugin.ts"],
+        "capabilities": ["hooks"]
+      }
+    ]
+  },
+  "peerDependencies": {
+    "@cline/sdk": "*"
+  },
+  "peerDependenciesMeta": {
+    "@cline/sdk": {
+      "optional": true
+    }
+  }
+}
