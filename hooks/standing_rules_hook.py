@@ -142,6 +142,19 @@ def consume_watchdog_notice() -> str:
         return ""
 
 
+def _message_text(value) -> str:
+    """Coerce a hook message field to text. Handles a plain string or a
+    multimodal list of parts (each part may carry a 'text' entry)."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return " ".join(
+            part.get("text", "") for part in value
+            if isinstance(part, dict) and isinstance(part.get("text"), str)
+        ).strip()
+    return ""
+
+
 def extract_message(payload: dict, client: str, mode: str) -> str:
     if mode == "prompt":
         if client == "copilot":
@@ -149,8 +162,12 @@ def extract_message(payload: dict, client: str, mode: str) -> str:
         if client == "kiro":
             return str(os.environ.get("USER_PROMPT") or payload.get("prompt") or "")
         if client == "hermes":
-            return str(payload.get("user_message") or payload.get("prompt") or "")
-        return str(payload.get("prompt") or payload.get("extra", {}).get("user_message") or "")
+            extra = payload.get("extra") or {}
+            return (_message_text(extra.get("user_message"))
+                    or _message_text(payload.get("user_message"))
+                    or _message_text(payload.get("prompt")))
+        return (_message_text(payload.get("prompt"))
+                or _message_text(payload.get("extra", {}).get("user_message")))
     if mode == "session_start":
         return str(payload.get("initialPrompt") or payload.get("initial_prompt") or
                    payload.get("prompt") or payload.get("extra", {}).get("user_message") or "")
