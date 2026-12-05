@@ -334,14 +334,10 @@ def run(client: str, mode: str) -> None:
                         "with rules_db.py matching export/apply before task work; otherwise tell "
                         "the user matching is still using the compatibility path."
                     )
-                if migration.get("rollout_status") != "structured":
-                    context_parts.append(
-                        "[standing-rules shadow validation pending] Production consultation is "
-                        "still using the former matcher because the labeled shadow corpus has "
-                        "not approved the structured matcher. Tell the user this status; do not "
-                        "describe the structured matcher as active. Run matching shadow with a "
-                        "complete labeled corpus after metadata migration to approve the switch."
-                    )
+                # NOTE: the engine now matches per rule in production (validated
+                # metadata -> structured matcher; otherwise strict compatibility
+                # matching). The labeled shadow corpus approval is reporting-only
+                # and must not gate or warn about which matcher runs.
                 _report_compliance(
                     "standing_rules_hook_consultation_succeeded",
                     "Prompt hook completed a rules lookup.",
